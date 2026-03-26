@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { NavLink, useParams } from 'react-router-dom'
+import { httpClient } from '../util/Config';
 
 
 //Nhận param từ url (bước 1)
@@ -74,23 +75,23 @@ const Detail = () => {
             }
         ]
     });
-    const [rotate,setRotate] = useState('rotate(0deg)')
+    const [rotate, setRotate] = useState('rotate(0deg)')
 
     //Gọi api dựa trên parametter
-    const getProductDetailApi =async () =>{
-        try{
-            const res = await axios.get(`https://apistore.cybersoft.edu.vn/api/Product/getbyid?id=${params.id}`);
+    const getProductDetailApi = async () => {
+        try {
+            const res = await httpClient.get(`/api/Product/getbyid?id=${params.id}`);
             //Sau khi lấy dữ liệu từ api về thì đưa vào state
 
             setProductDetail(res.data.content);
-        }catch(err){
+        } catch (err) {
             console.log(err);
         }
     }
 
     useEffect(() => {
         getProductDetailApi();
-    },[params.id]) //TH2: có dependency -> khi dependency thay đổi thì gọi lại 
+    }, [params.id]) //TH2: có dependency -> khi dependency thay đổi thì gọi lại 
 
 
     return (
@@ -103,17 +104,17 @@ const Detail = () => {
                         <div className="card-body">
                             <div className="bg-white border rounded-4 p-4 d-flex justify-content-center align-items-center" style={{ minHeight: 360 }}>
                                 {/* Main image */}
-                                <img style={{transform:rotate,maxHeight: 320 }} src={productDetail.image} className="img-fluid" alt="Product"  />
+                                <img style={{ transform: rotate, maxHeight: 320 }} src={productDetail.image} className="img-fluid" alt="Product" />
                             </div>
                             {/* Thumbnails */}
                             <div className="d-flex gap-2 mt-3 flex-wrap">
-                                {productDetail.detaildetailedImages?.map((item,index) => {
+                                {productDetail.detaildetailedImages?.map((item, index) => {
                                     let className = 'border-default';
-                                    if(item == rotate){
+                                    if (item == rotate) {
                                         className = 'border-primary';
                                     }
 
-                                    return <a key={index} className={`border ${className} rounded-3 p-2 bg-white`} href="#" aria-label="thumb 1" onClick={(e)=>{
+                                    return <a key={index} className={`border ${className} rounded-3 p-2 bg-white`} href="#" aria-label="thumb 1" onClick={(e) => {
                                         setRotate(item);
                                     }}>
                                         <img style={{ transform: item }} width={50} height={50} className='object-fit-cover' src={productDetail.image} alt={1} />
@@ -222,20 +223,20 @@ const Detail = () => {
                 <div className='my-5'>
                     <h3>Sản phẩm tương tự</h3>
                     <div className='row'>
-                        {productDetail.relatedProducts.map((item)=>{
-                            return  <div className='col-md-3 mt-2' key={item.id}>
-                            <div className='card'>
-                                <img src={item.image} alt='...' />
-                                <div className='card-body'>
-                                    <h1 className='card-title'>{item.name}</h1>
-                                    <p className='card-text'>{item.price}</p>
-                                    <NavLink to={`/detail/${item.id}`} className='btn btn-dark'>Detail</NavLink>
+                        {productDetail.relatedProducts.map((item) => {
+                            return <div className='col-md-3 mt-2' key={item.id}>
+                                <div className='card'>
+                                    <img src={item.image} alt='...' />
+                                    <div className='card-body'>
+                                        <h1 className='card-title'>{item.name}</h1>
+                                        <p className='card-text'>{item.price}</p>
+                                        <NavLink to={`/detail/${item.id}`} className='btn btn-dark'>Detail</NavLink>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
                         })}
-                       
-                      
+
+
                     </div>
                 </div>
             </div>
